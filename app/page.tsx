@@ -6,7 +6,7 @@ import { Globe, Clock3, Search, ShieldQuestion, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
-const SAMPLE_MERCHANTS = ['stripe.com', 'shopify.com', 'etsy.com']
+const SAMPLE_MERCHANTS = ['razorpay.com', 'shopify.com', 'etsy.com', 'bitstarz.com']
 
 const AGENT_TOOLS = [
   {
