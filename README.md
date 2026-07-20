@@ -126,7 +126,7 @@ The API streams **NDJSON** (newline-delimited JSON) events as the analysis progr
 
 **Case 2 — `search_web` tool invoked:**
 
-![Search tool called screenshot placeholder](image-hello.png)
+![Search tool called screenshot placeholder](image-bitstarz.png)
 *screenshot of a run where the agent first pulled the merchant's legal/about page to get an exact entity name, then called `search_web` to check for independent fraud/regulatory signals before finalizing.*
 
 ---
