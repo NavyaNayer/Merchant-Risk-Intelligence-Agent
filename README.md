@@ -121,13 +121,13 @@ The API streams **NDJSON** (newline-delimited JSON) events as the analysis progr
 
 **Case 1 — standard analysis (no web search needed):**
 
-![Normal case screenshot placeholder](./docs/screenshots/normal-case.png)
-*Placeholder — screenshot of a run where the agent had enough signal from the site + domain age check alone, without needing `search_web`.*
+![Normal case screenshot](image-razorpay.png)
+*screenshot of a run where the agent had enough signal from the site + domain age check alone, without needing `search_web`.*
 
 **Case 2 — `search_web` tool invoked:**
 
-![Search tool called screenshot placeholder](./docs/screenshots/search-tool-case.png)
-*Placeholder — screenshot of a run where the agent first pulled the merchant's legal/about page to get an exact entity name, then called `search_web` to check for independent fraud/regulatory signals before finalizing.*
+![Search tool called screenshot placeholder](image-hello.png)
+*screenshot of a run where the agent first pulled the merchant's legal/about page to get an exact entity name, then called `search_web` to check for independent fraud/regulatory signals before finalizing.*
 
 ---
 
