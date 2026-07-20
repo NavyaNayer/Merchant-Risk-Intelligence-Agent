@@ -23,6 +23,19 @@ Payment service providers receive thousands of onboarding requests from merchant
 - 🧑 Human review escalation when confidence is insufficient
 - 📈 Live streamed analysis
 ---
+## Screenshots
+
+**Case 1 — standard analysis (no web search needed):**
+
+![Normal case screenshot](image-razorpay.png)
+*screenshot of a run where the agent had enough signal from the site + domain age check alone, without needing `search_web`.*
+
+**Case 2 — `search_web` tool invoked:**
+
+![Search tool called screenshot placeholder](image-bitstarz.png)
+*screenshot of a run where the agent first pulled the merchant's legal/about page to get an exact entity name, then called `search_web` to check for independent fraud/regulatory signals before finalizing.*
+
+---
 ## How it works
 
 ### 1. Evidence Collection
@@ -117,19 +130,7 @@ The API streams **NDJSON** (newline-delimited JSON) events as the analysis progr
 
 ---
 
-## Screenshots
 
-**Case 1 — standard analysis (no web search needed):**
-
-![Normal case screenshot](image-razorpay.png)
-*screenshot of a run where the agent had enough signal from the site + domain age check alone, without needing `search_web`.*
-
-**Case 2 — `search_web` tool invoked:**
-
-![Search tool called screenshot placeholder](image-bitstarz.png)
-*screenshot of a run where the agent first pulled the merchant's legal/about page to get an exact entity name, then called `search_web` to check for independent fraud/regulatory signals before finalizing.*
-
----
 
 ## API
 
