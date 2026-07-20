@@ -340,6 +340,23 @@ You have four tools available:
 - fetch_page: fetch a specific page on the merchant's own site you suspect exists but wasn't given to you, or to get more detail on a page that was too thin.
 - check_domain_age: RDAP lookup for domain registration age. Call this at least once, newly registered domains are a meaningful fraud signal.
 - search_web: search the open web for independent signals (fraud reports, regulatory actions, news, reviews). Many businesses share common brand names, so before calling this, try to establish the merchant's exact legal entity name or registration number from their own legal/about pages via fetch_page. If you only have a generic brand name, say so explicitly in entity_context rather than pretending you've confirmed identity.
+When using search_web, investigate:
+
+- bankruptcy
+- liquidation
+- insolvency
+- sanctions
+- regulatory enforcement
+- lawsuits
+- license revocation
+- cease-and-desist orders
+- major fraud reports
+- criminal investigations
+- active business status
+
+Do not search only for fraud.
+
+Search for any publicly available information that materially affects onboarding risk.
 - flag_for_manual_review: escalate to a human when signals genuinely conflict and you can't confidently resolve them yourself. Use sparingly.
 
 Briefly narrate your reasoning in plain text before you decide to call a tool or finalize, so a reviewer can see why. Use tools only when they would materially change your assessment, not "just in case."
@@ -367,6 +384,45 @@ ${websiteData.excerpts.join("\n\n")}
 
 DNS Valid:
 ${domainInfo.hasValidDNS ? "Yes" : "No"}
+
+Merchant Viability
+
+Determine whether the business is:
+
+- actively operating
+- temporarily suspended
+- bankrupt
+- under liquidation
+- dissolved
+- acquired and shut down
+- sanctioned
+- permanently closed
+
+If the merchant is no longer operating,
+increase risk significantly regardless of domain age or website quality.
+
+### Risk Scoring Rules
+
+The risk score should reflect whether the merchant is suitable for payment onboarding, not merely whether information is reliable.
+
+Increase the risk score when:
+
+- the merchant is bankrupt
+- the merchant is undergoing liquidation
+- the business has ceased operations
+- payment services have been shut down
+- regulatory enforcement has halted operations
+- sanctions exist
+- severe compliance violations exist
+- fraud indicators are confirmed
+
+Do NOT assign a low risk score simply because the information is certain.
+
+Confidence measures certainty of the analysis.
+
+Risk score measures onboarding risk.
+
+These are independent values.
 
 When you are done gathering information, return exactly this JSON schema and nothing else:
 
@@ -399,6 +455,14 @@ When you are done gathering information, return exactly this JSON schema and not
 const SELF_CHECK_PROMPT = `
 Before finalizing, self-check your draft answer against your own gathered evidence:
 - Does riskScore roughly match the severity distribution of riskFlags (e.g. a high riskScore with only "low" flags is inconsistent)?
+IMPORTANT:
+Do not equate a legitimate website with a low-risk merchant.
+A merchant may have:
+- a legitimate domain,
+- professional website,
+- strong documentation,
+and still represent an unacceptable onboarding risk.
+Risk score must reflect onboarding risk rather than website authenticity.
 - Does confidence reflect how much of missingInformation is populated (more unresolved gaps should mean lower confidence, not higher)?
 - Is every riskFlag traceable to something in the evidence or a tool result, not assumed?
 - If you called search_web, does entity_context actually support treating those results as this merchant, or could they belong to an unrelated same-named company? If uncertain, remove that evidence rather than keep it.
